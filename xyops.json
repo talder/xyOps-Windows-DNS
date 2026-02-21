@@ -1,0 +1,379 @@
+{
+	"type": "xypdf",
+	"description": "xyOps Portable Data Object",
+	"version": "1.0",
+	"xyops": "1.0.3",
+	"items": [
+		{
+			"type": "plugin",
+			"data": {
+				"id": "dns1windns00001",
+				"title": "Windows DNS",
+				"enabled": true,
+				"type": "event",
+				"command": "pwsh",
+				"scriptFile": "dns.ps1",
+				"groups": [],
+				"format": "",
+				"params": [
+					{
+						"id": "tool",
+						"title": "Tool",
+						"type": "toolset",
+						"caption": "Select the DNS management operation to perform.",
+						"locked": false,
+						"data": {
+							"tools": [
+								{
+									"id": "addRecord",
+									"title": "Add A/AAAA Record",
+									"description": "Create a forward DNS record (A or AAAA) with optional PTR and reverse zone creation.",
+									"fields": [
+										{
+											"id": "zoneName",
+											"title": "Zone Name",
+											"type": "text",
+											"value": "",
+											"caption": "DNS zone name (e.g., contoso.com)."
+										},
+										{
+											"id": "recordName",
+											"title": "Record Name",
+											"type": "text",
+											"value": "",
+											"caption": "Hostname for the DNS record (e.g., server01)."
+										},
+										{
+											"id": "recordType",
+											"title": "Record Type",
+											"type": "select",
+											"value": "A — IPv4 Address [A], AAAA — IPv6 Address [AAAA]",
+											"caption": "Type of address record to create."
+										},
+										{
+											"id": "ipAddress",
+											"title": "IP Address",
+											"type": "text",
+											"value": "",
+											"caption": "IPv4 or IPv6 address for the record."
+										},
+										{
+											"id": "ttl",
+											"title": "TTL (seconds)",
+											"type": "text",
+											"value": 3600,
+											"variant": "number",
+											"caption": "Time to live in seconds. Default: 3600 (1 hour)."
+										},
+										{
+											"id": "createPtr",
+											"title": "Create PTR Record",
+											"type": "checkbox",
+											"value": true,
+											"caption": "Automatically create a reverse DNS (PTR) record."
+										},
+										{
+											"id": "createReverseZone",
+											"title": "Create Reverse Zone",
+											"type": "checkbox",
+											"value": false,
+											"caption": "Create the reverse lookup zone if it does not exist. Tries AD-integrated first, falls back to file-based."
+										},
+										{
+											"id": "reverseZonePrefix",
+											"title": "Reverse Zone Prefix",
+											"type": "select",
+											"value": "/24 — Single /24 zone [24], /23 — 2x /24 zones [23], /22 — 4x /24 zones [22], /21 — 8x /24 zones [21], /20 — 16x /24 zones [20], /19 — 32x /24 zones [19], /18 — 64x /24 zones [18], /17 — 128x /24 zones [17], /16 — Single /16 zone [16]",
+											"caption": "Subnet size for the reverse lookup zone."
+										},
+										{
+											"id": "reverseZone",
+											"title": "Reverse Zone Override",
+											"type": "text",
+											"value": "",
+											"caption": "Override the auto-detected reverse zone name. Leave empty to auto-detect."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "addCname",
+									"title": "Add CNAME Record",
+									"description": "Create a CNAME (alias) record pointing to another FQDN.",
+									"fields": [
+										{
+											"id": "zoneName",
+											"title": "Zone Name",
+											"type": "text",
+											"value": "",
+											"caption": "DNS zone name (e.g., contoso.com)."
+										},
+										{
+											"id": "aliasName",
+											"title": "Alias Name",
+											"type": "text",
+											"value": "",
+											"caption": "Alias hostname for the CNAME record (e.g., www, mail)."
+										},
+										{
+											"id": "targetFqdn",
+											"title": "Target FQDN",
+											"type": "text",
+											"value": "",
+											"caption": "Fully qualified domain name the CNAME points to (e.g., server01.contoso.com)."
+										},
+										{
+											"id": "ttl",
+											"title": "TTL (seconds)",
+											"type": "text",
+											"value": 3600,
+											"variant": "number",
+											"caption": "Time to live in seconds. Default: 3600 (1 hour)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "createForwardZone",
+									"title": "Create Forward Zone",
+									"description": "Create a new forward lookup zone (AD-integrated or file-based).",
+									"fields": [
+										{
+											"id": "zoneName",
+											"title": "Zone Name",
+											"type": "text",
+											"value": "",
+											"caption": "DNS zone name to create (e.g., contoso.com)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "createReverseZone",
+									"title": "Create Reverse Zone",
+									"description": "Create reverse lookup zone(s) for a given network. Supports /16 through /24 prefixes.",
+									"fields": [
+										{
+											"id": "networkId",
+											"title": "Network ID",
+											"type": "text",
+											"value": "",
+											"caption": "Network address for the reverse zone (e.g., 192.168.1.0)."
+										},
+										{
+											"id": "reverseZonePrefix",
+											"title": "Reverse Zone Prefix",
+											"type": "select",
+											"value": "/24 — Single /24 zone [24], /23 — 2x /24 zones [23], /22 — 4x /24 zones [22], /21 — 8x /24 zones [21], /20 — 16x /24 zones [20], /19 — 32x /24 zones [19], /18 — 64x /24 zones [18], /17 — 128x /24 zones [17], /16 — Single /16 zone [16]",
+											"caption": "Subnet size for the reverse lookup zone(s)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "removeRecord",
+									"title": "Remove DNS Record",
+									"description": "Remove an A, AAAA, or CNAME record with optional PTR cleanup.",
+									"fields": [
+										{
+											"id": "zoneName",
+											"title": "Zone Name",
+											"type": "text",
+											"value": "",
+											"caption": "DNS zone name (e.g., contoso.com)."
+										},
+										{
+											"id": "recordName",
+											"title": "Record Name",
+											"type": "text",
+											"value": "",
+											"caption": "Hostname of the record to remove (e.g., server01)."
+										},
+										{
+											"id": "removeRecordType",
+											"title": "Record Type",
+											"type": "select",
+											"value": "A — IPv4 Address [A], AAAA — IPv6 Address [AAAA], CNAME — Alias [CNAME]",
+											"caption": "Type of record to remove."
+										},
+										{
+											"id": "removePtr",
+											"title": "Also Remove PTR",
+											"type": "checkbox",
+											"value": true,
+											"caption": "Also remove the associated reverse DNS (PTR) record."
+										},
+										{
+											"id": "reverseZonePrefix",
+											"title": "Reverse Zone Prefix",
+											"type": "select",
+											"value": "/24 — Single /24 zone [24], /23 — 2x /24 zones [23], /22 — 4x /24 zones [22], /21 — 8x /24 zones [21], /20 — 16x /24 zones [20], /19 — 32x /24 zones [19], /18 — 64x /24 zones [18], /17 — 128x /24 zones [17], /16 — Single /16 zone [16]",
+											"caption": "Subnet size for the reverse lookup zone."
+										},
+										{
+											"id": "reverseZone",
+											"title": "Reverse Zone Override",
+											"type": "text",
+											"value": "",
+											"caption": "Override the auto-detected reverse zone name. Leave empty to auto-detect."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "removePtr",
+									"title": "Remove PTR Record",
+									"description": "Remove a specific PTR (reverse DNS) record from a reverse zone.",
+									"fields": [
+										{
+											"id": "zoneName",
+											"title": "Reverse Zone Name",
+											"type": "text",
+											"value": "",
+											"caption": "Reverse zone name (e.g., 1.168.192.in-addr.arpa)."
+										},
+										{
+											"id": "ptrRecordName",
+											"title": "PTR Record Name",
+											"type": "text",
+											"value": "",
+											"caption": "PTR record name — typically the last octet of the IP (e.g., 100 for 192.168.1.100)."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								},
+								{
+									"id": "queryRecords",
+									"title": "Query DNS Records",
+									"description": "List and filter DNS records in a zone.",
+									"fields": [
+										{
+											"id": "zoneName",
+											"title": "Zone Name",
+											"type": "text",
+											"value": "",
+											"caption": "DNS zone name (e.g., contoso.com or 1.168.192.in-addr.arpa)."
+										},
+										{
+											"id": "queryName",
+											"title": "Query Name",
+											"type": "text",
+											"value": "",
+											"caption": "Record name to search for (e.g., server01). Leave empty to list all records."
+										},
+										{
+											"id": "queryType",
+											"title": "Query Type",
+											"type": "select",
+											"value": "All Types [ALL], A — IPv4 Address [A], AAAA — IPv6 Address [AAAA], CNAME — Alias [CNAME], PTR — Pointer [PTR], MX — Mail Exchange [MX], TXT — Text [TXT], NS — Name Server [NS], SOA — Start of Authority [SOA], SRV — Service [SRV]",
+											"caption": "Filter results by record type."
+										},
+										{
+											"id": "inputSource",
+											"title": "Input Source",
+											"type": "select",
+											"value": "Manual Input [manual], From Previous Job [input]",
+											"caption": "Where to get values for the fields above."
+										},
+										{
+											"id": "dataPath",
+											"title": "Data Path",
+											"type": "text",
+											"value": "",
+											"caption": "Dot-notation path to value in previous job output (when Input Source is 'From Previous Job')."
+										}
+									]
+								}
+							]
+						}
+					}
+				],
+				"notes": "",
+				"icon": "dns-outline",
+				"uid": "",
+				"gid": "",
+				"kill": "none",
+				"runner": false,
+				"script": "#requires -Version 7.0\n# Copyright (c) 2026 Tim Alderweireldt. All rights reserved.\n<#!\nxyOps Windows DNS Event Plugin (PowerShell 7)\nManage Microsoft Windows DNS Server records including:\n- Add A/AAAA records (with optional PTR auto-creation)\n- Add CNAME records\n- Remove DNS records (A, AAAA, CNAME) with optional PTR cleanup\n- Remove PTR records\n- Query DNS records by name and type\n\nRequires: Windows DnsServer PowerShell module (RSAT or DNS Server role)\nPlatform: Windows only — must run on the DNS server itself (via xyOps Satellite)\n\nI/O contract:\n- Read one JSON object from STDIN (job), write progress/messages as JSON lines of the\n  form: { \"xy\": 1, ... } to STDOUT.\n- On success, emit: { \"xy\": 1, \"code\": 0, \"data\": <result>, \"description\": \"...\" }\n- On error, emit:   { \"xy\": 1, \"code\": <nonzero>, \"description\": \"...\" } and exit 1.\n\nTest locally:\n  pwsh -NoProfile -ExecutionPolicy Bypass -File .\\dns.ps1 < job.json\n#>\n\nSet-StrictMode -Version Latest\n$ErrorActionPreference = 'Stop'\n\n#region xyOps Output Helpers\n\nfunction Write-XY {\n  param([hashtable]$Object)\n  $payload = [ordered]@{ xy = 1 }\n  foreach ($k in $Object.Keys) { $payload[$k] = $Object[$k] }\n  [Console]::Out.WriteLine(($payload | ConvertTo-Json -Depth 20 -Compress))\n  [Console]::Out.Flush()\n}\n\nfunction Write-XYProgress {\n  param([double]$Value, [string]$Status)\n  $o = @{ progress = [math]::Round($Value, 4) }\n  if ($Status) { $o.status = $Status }\n  Write-XY $o\n}\n\nfunction Write-XYSuccess {\n  param($Data, [string]$Description, [array]$Files = @())\n  $o = @{ code = 0; data = $Data }\n  if ($Description) { $o.description = $Description }\n  if ($Files.Count -gt 0) { $o.files = $Files }\n  Write-XY $o\n}\n\nfunction Write-XYError {\n  param([int]$Code, [string]$Description)\n  Write-XY @{ code = $Code; description = $Description }\n}\n\nfunction Read-JobFromStdin {\n  $raw = [Console]::In.ReadToEnd()\n  if ([string]::IsNullOrWhiteSpace($raw)) { throw 'No job JSON received on STDIN' }\n  return $raw | ConvertFrom-Json -ErrorAction Stop\n}\n\nfunction Get-Param {\n  param($Params, [string]$Name, $Default = $null)\n  if ($Params.PSObject.Properties.Name -contains $Name) { return $Params.$Name }\n  return $Default\n}\n\nfunction Get-NestedValue {\n  param($Object, [string]$Path)\n  if (-not $Path -or ($Path.Trim() -eq '')) { return $Object }\n  $cur = $Object\n  foreach ($part in $Path.Split('.')) {\n    if ($null -eq $cur) { return $null }\n    if ($cur -is [System.Collections.IDictionary]) {\n      if (-not $cur.Contains($part)) { return $null }\n      $cur = $cur[$part]\n    }\n    else {\n      $cur = $cur.PSObject.Properties[$part].Value\n    }\n  }\n  return $cur\n}\n\n#endregion\n\n#region DnsServer Module Check\n\nfunction Assert-DnsServerModule {\n  if (-not (Get-Module -ListAvailable -Name 'DnsServer')) {\n    throw ('The DnsServer PowerShell module is not installed. ' +\n           'This plugin requires Windows with the DNS Server role or RSAT DNS Server Tools. ' +\n           'Install RSAT: Add-WindowsCapability -Online -Name Rsat.Dns.Tools~~~~0.0.1.0')\n  }\n  Import-Module DnsServer -ErrorAction Stop\n}\n\n#endregion\n\n#region Helper Functions\n\nfunction Get-ReverseZoneName {\n  param([string]$IPAddress, [int]$Prefix = 24)\n  # Returns the zone name where the PTR record should be placed.\n  # /16:      O2.O1.in-addr.arpa\n  # /17-/24:  O3.O2.O1.in-addr.arpa\n  $octets = $IPAddress -split '\\.'\n  if ($octets.Count -ne 4) { return $null }\n  if ($Prefix -le 16) {\n    return \"$($octets[1]).$($octets[0]).in-addr.arpa\"\n  }\n  return \"$($octets[2]).$($octets[1]).$($octets[0]).in-addr.arpa\"\n}\n\nfunction Get-PtrRecordName {\n  param([string]$IPAddress, [int]$Prefix = 24)\n  # /16:      O4.O3  (e.g. 100.1 for 192.168.1.100)\n  # /17-/24:  O4     (e.g. 100)\n  $octets = $IPAddress -split '\\.'\n  if ($octets.Count -ne 4) { return $null }\n  if ($Prefix -le 16) {\n    return \"$($octets[3]).$($octets[2])\"\n  }\n  return $octets[3]\n}\n\nfunction Get-ReverseZoneList {\n  param([string]$IPAddress, [int]$Prefix = 24)\n  # Returns all reverse zone names to create for a given IP/prefix.\n  # /16:      single zone  O2.O1.in-addr.arpa\n  # /24:      single zone  O3.O2.O1.in-addr.arpa\n  # /17-/23:  multiple /24 zones covering the subnet\n  $octets = $IPAddress -split '\\.'\n  if ($octets.Count -ne 4) { return @() }\n\n  if ($Prefix -le 16) {\n    return @(\"$($octets[1]).$($octets[0]).in-addr.arpa\")\n  }\n  if ($Prefix -ge 24) {\n    return @(\"$($octets[2]).$($octets[1]).$($octets[0]).in-addr.arpa\")\n  }\n\n  # /17 through /23 — compute all /24 blocks in the subnet\n  $hostBits  = 24 - $Prefix\n  $blockSize = [math]::Pow(2, $hostBits)\n  $thirdOctet = [int]$octets[2]\n  $startOctet = [int]($thirdOctet - ($thirdOctet % $blockSize))\n  $endOctet   = $startOctet + $blockSize - 1\n\n  $zones = @()\n  for ($i = $startOctet; $i -le $endOctet; $i++) {\n    $zones += \"$i.$($octets[1]).$($octets[0]).in-addr.arpa\"\n  }\n  return $zones\n}\n\nfunction Format-TTL {\n  param([string]$TTLSeconds)\n  $sec = [int]$TTLSeconds\n  if ($sec -ge 86400) { return \"$([math]::Floor($sec / 86400))d $([math]::Floor(($sec % 86400) / 3600))h\" }\n  if ($sec -ge 3600) { return \"$([math]::Floor($sec / 3600))h $([math]::Floor(($sec % 3600) / 60))m\" }\n  if ($sec -ge 60) { return \"$([math]::Floor($sec / 60))m $($sec % 60)s\" }\n  return \"${sec}s\"\n}\n\nfunction Resolve-InputValue {\n  param($Params, $JobInput, [string]$FieldName, [string]$SourceField, [string]$DataPathField)\n\n  $source = Get-Param $Params $SourceField 'manual'\n  if ($source -eq 'input') {\n    if (-not $JobInput) { throw 'No input data available from previous job' }\n    $inputData = if ($JobInput.PSObject.Properties.Name -contains 'data') { $JobInput.data } else { $JobInput }\n    $path = Get-Param $Params $DataPathField ''\n    $val = Get-NestedValue $inputData $path\n    if ($null -eq $val) { throw \"Data path '$path' not found in input data\" }\n    return [string]$val\n  }\n\n  return Get-Param $Params $FieldName ''\n}\n\nfunction New-DnsZone {\n  param([string]$ZoneName)\n  # Generic zone creator: checks existence, tries AD-integrated, then file-based.\n  try {\n    $null = Get-DnsServerZone -Name $ZoneName -ErrorAction Stop\n    return @{ zone = $ZoneName; existed = $true; created = $false }\n  }\n  catch {\n    # Zone does not exist — attempt to create it\n  }\n\n  try {\n    Add-DnsServerPrimaryZone -Name $ZoneName -ReplicationScope 'Domain' -ErrorAction Stop\n    return @{ zone = $ZoneName; existed = $false; created = $true; method = 'AD-integrated (Domain)' }\n  }\n  catch {\n    try {\n      Add-DnsServerPrimaryZone -Name $ZoneName -ZoneFile \"$ZoneName.dns\" -ErrorAction Stop\n      return @{ zone = $ZoneName; existed = $false; created = $true; method = 'File-based' }\n    }\n    catch {\n      throw \"Failed to create zone '$ZoneName': $($_.Exception.Message)\"\n    }\n  }\n}\n\nfunction Ensure-ReverseZones {\n  param([string]$IPAddress, [int]$Prefix = 24)\n  # Creates all reverse zones needed for the given IP/prefix.\n  $zoneNames = Get-ReverseZoneList -IPAddress $IPAddress -Prefix $Prefix\n  $results = @()\n  foreach ($z in $zoneNames) {\n    $results += New-DnsZone -ZoneName $z\n  }\n  return $results\n}\n\n#endregion\n\n#region Tool: Add A/AAAA Record\n\nfunction Invoke-AddRecord {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $zoneName   = (Resolve-InputValue $Params $JobInput 'zoneName' 'inputSource' 'dataPath').Trim()\n  $recordName = (Resolve-InputValue $Params $JobInput 'recordName' 'inputSource' 'dataPath').Trim()\n  $recordType = (Get-Param $Params 'recordType' 'A').ToUpper()\n  $ipAddress  = (Resolve-InputValue $Params $JobInput 'ipAddress' 'inputSource' 'dataPath').Trim()\n  $ttlStr     = (Get-Param $Params 'ttl' '3600').ToString().Trim()\n  $createPtr  = if ($Params.PSObject.Properties.Name -contains 'createPtr') { [bool]$Params.createPtr } else { $true }\n  $createReverseZone = if ($Params.PSObject.Properties.Name -contains 'createReverseZone') { [bool]$Params.createReverseZone } else { $false }\n  $reverseZonePrefix = [int](Get-Param $Params 'reverseZonePrefix' '24').ToString().Trim().TrimStart('/')\n  $reverseZone = (Get-Param $Params 'reverseZone' '').Trim()\n\n  if (-not $zoneName)   { throw 'Zone Name is required' }\n  if (-not $recordName) { throw 'Record Name is required' }\n  if (-not $ipAddress)  { throw 'IP Address is required' }\n  if ($recordType -notin @('A', 'AAAA')) { throw \"Record Type must be A or AAAA, got: $recordType\" }\n\n  # Validate IP address\n  $parsedIP = $null\n  if (-not [System.Net.IPAddress]::TryParse($ipAddress, [ref]$parsedIP)) {\n    throw \"Invalid IP address: $ipAddress\"\n  }\n  if ($recordType -eq 'A' -and $parsedIP.AddressFamily -ne 'InterNetwork') {\n    throw \"A record requires an IPv4 address, got IPv6: $ipAddress\"\n  }\n  if ($recordType -eq 'AAAA' -and $parsedIP.AddressFamily -ne 'InterNetworkV6') {\n    throw \"AAAA record requires an IPv6 address, got IPv4: $ipAddress\"\n  }\n\n  $ttl = [TimeSpan]::FromSeconds([int]$ttlStr)\n  $fqdn = \"$recordName.$zoneName\"\n\n  # Display configuration\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Zone', $zoneName),\n      @('Record', \"$recordName ($recordType)\"),\n      @('IP Address', $ipAddress),\n      @('TTL', \"$(Format-TTL $ttlStr) ($ttlStr seconds)\"),\n      @('Create PTR', $(if ($createPtr) { 'Yes' } else { 'No' })),\n      @('Create Reverse Zone', $(if ($createReverseZone) { 'Yes (if missing)' } else { 'No' })),\n      @('Reverse Zone Prefix', \"/$reverseZonePrefix\"),\n      @('FQDN', $fqdn)\n    )\n    caption = ''\n  } }\n\n  # Build common parameters\n  $dnsParams = @{\n    ZoneName     = $zoneName\n    Name         = $recordName\n    TimeToLive   = $ttl\n    ErrorAction  = 'Stop'\n  }\n\n  # Add the record\n  Write-XYProgress 0.40 \"Adding $recordType record: $fqdn -> $ipAddress...\"\n\n  if ($recordType -eq 'A') {\n    Add-DnsServerResourceRecordA @dnsParams -IPv4Address $ipAddress\n  } else {\n    Add-DnsServerResourceRecordAAAA @dnsParams -IPv6Address $ipAddress\n  }\n\n  Write-XYProgress 0.60 \"$recordType record added successfully\"\n\n  # Create PTR record if requested (IPv4 only for now)\n  $ptrCreated = $false\n  $ptrDetails = $null\n  $reverseZoneCreated = $false\n\n  if ($createPtr -and $recordType -eq 'A') {\n    Write-XYProgress 0.65 'Creating PTR record...'\n\n    $ptrZone = if ($reverseZone) { $reverseZone } else { Get-ReverseZoneName -IPAddress $ipAddress -Prefix $reverseZonePrefix }\n    $ptrName = Get-PtrRecordName -IPAddress $ipAddress -Prefix $reverseZonePrefix\n\n    if ($ptrZone -and $ptrName) {\n      # Optionally create the reverse lookup zone(s) if they do not exist\n      if ($createReverseZone) {\n        Write-XYProgress 0.70 \"Ensuring reverse zone(s) exist (/$reverseZonePrefix)...\"\n        try {\n          $zoneResults = Ensure-ReverseZones -IPAddress $ipAddress -Prefix $reverseZonePrefix\n          $newZones = @($zoneResults | Where-Object { $_.created })\n          if ($newZones.Count -gt 0) {\n            $reverseZoneCreated = $true\n            $zoneRows = @()\n            foreach ($zr in $newZones) {\n              $zoneRows += ,@($zr.zone, $zr.method)\n            }\n            Write-XY @{ table = @{\n              title  = 'Reverse Zone(s) Created'\n              header = @('Zone', 'Method')\n              rows   = $zoneRows\n              caption = \"$($newZones.Count) reverse lookup zone(s) created automatically\"\n            } }\n          }\n        }\n        catch {\n          $ptrDetails = @{ zone = $ptrZone; name = $ptrName; error = \"Reverse zone creation failed: $($_.Exception.Message)\" }\n          Write-XY @{ table = @{\n            title  = 'Reverse Zone Warning'\n            header = @('Property', 'Value')\n            rows   = @(\n              @('Zone', $ptrZone),\n              @('Error', $_.Exception.Message)\n            )\n            caption = 'Could not create reverse zone — PTR record will not be created'\n          } }\n        }\n      }\n\n      # Create the PTR record (only if we did not already fail on zone creation)\n      if (-not $ptrDetails) {\n        try {\n          Write-XYProgress 0.80 'Adding PTR record...'\n          $ptrParams = @{\n            ZoneName        = $ptrZone\n            Name            = $ptrName\n            PtrDomainName   = \"$fqdn.\"\n            TimeToLive      = $ttl\n            ErrorAction     = 'Stop'\n          }\n\n          Add-DnsServerResourceRecordPtr @ptrParams\n          $ptrCreated = $true\n          $ptrDetails = @{ zone = $ptrZone; name = $ptrName; target = \"$fqdn.\" }\n          Write-XYProgress 0.85 'PTR record created successfully'\n        }\n        catch {\n          # PTR creation failure is non-fatal — report it but don't fail the whole operation\n          $ptrDetails = @{ zone = $ptrZone; name = $ptrName; error = $_.Exception.Message }\n          Write-XY @{ table = @{\n            title  = 'PTR Warning'\n            header = @('Property', 'Value')\n            rows   = @(\n              @('Reverse Zone', $ptrZone),\n              @('PTR Name', $ptrName),\n              @('Error', $_.Exception.Message)\n            )\n            caption = 'PTR record creation failed (the A record was still created successfully)'\n          } }\n        }\n      }\n    }\n    else {\n      $ptrDetails = @{ error = 'Could not determine reverse zone from IP address. Specify reverseZone manually.' }\n    }\n  }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  # Results table\n  $resultRows = @(\n    @('Record', \"$recordName.$zoneName\"),\n    @('Type', $recordType),\n    @('IP Address', $ipAddress),\n    @('TTL', $(Format-TTL $ttlStr)),\n    @('Status', 'Created')\n  )\n  if ($createPtr -and $recordType -eq 'A') {\n    $ptrStatus = if ($ptrCreated) { \"Created ($($ptrDetails.name).$($ptrDetails.zone))\" } elseif ($ptrDetails.error) { \"Failed: $($ptrDetails.error)\" } else { 'Skipped' }\n    $resultRows += ,@('PTR Record', $ptrStatus)\n  }\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = $resultRows\n    caption = \"$recordType record created successfully\"\n  } }\n\n  [pscustomobject]@{\n    tool               = 'addRecord'\n    success            = $true\n    zone               = $zoneName\n    name               = $recordName\n    fqdn               = $fqdn\n    type               = $recordType\n    ipAddress          = $ipAddress\n    ttl                = [int]$ttlStr\n    ptrCreated         = $ptrCreated\n    reverseZoneCreated = $reverseZoneCreated\n    ptr                = $ptrDetails\n    timestamp          = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Add CNAME Record\n\nfunction Invoke-AddCname {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $zoneName   = (Resolve-InputValue $Params $JobInput 'zoneName' 'inputSource' 'dataPath').Trim()\n  $aliasName  = (Resolve-InputValue $Params $JobInput 'aliasName' 'inputSource' 'dataPath').Trim()\n  $targetFqdn = (Resolve-InputValue $Params $JobInput 'targetFqdn' 'inputSource' 'dataPath').Trim()\n  $ttlStr     = (Get-Param $Params 'ttl' '3600').ToString().Trim()\n\n  if (-not $zoneName)   { throw 'Zone Name is required' }\n  if (-not $aliasName)  { throw 'Alias Name is required' }\n  if (-not $targetFqdn) { throw 'Target FQDN is required' }\n\n  # Ensure target ends with a dot (FQDN)\n  if (-not $targetFqdn.EndsWith('.')) { $targetFqdn = \"$targetFqdn.\" }\n\n  $ttl = [TimeSpan]::FromSeconds([int]$ttlStr)\n  $fqdn = \"$aliasName.$zoneName\"\n\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Zone', $zoneName),\n      @('Alias', $aliasName),\n      @('Target', $targetFqdn),\n      @('TTL', \"$(Format-TTL $ttlStr) ($ttlStr seconds)\"),\n      @('FQDN', $fqdn)\n    )\n    caption = ''\n  } }\n\n  Write-XYProgress 0.50 \"Adding CNAME record: $fqdn -> $targetFqdn...\"\n\n  $dnsParams = @{\n    ZoneName      = $zoneName\n    Name          = $aliasName\n    HostNameAlias = $targetFqdn\n    TimeToLive    = $ttl\n    ErrorAction   = 'Stop'\n  }\n\n  Add-DnsServerResourceRecordCName @dnsParams\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = @(\n      @('Alias', \"$aliasName.$zoneName\"),\n      @('Type', 'CNAME'),\n      @('Target', $targetFqdn),\n      @('TTL', $(Format-TTL $ttlStr)),\n      @('Status', 'Created')\n    )\n    caption = 'CNAME record created successfully'\n  } }\n\n  [pscustomobject]@{\n    tool       = 'addCname'\n    success    = $true\n    zone       = $zoneName\n    alias      = $aliasName\n    fqdn       = $fqdn\n    target     = $targetFqdn\n    ttl        = [int]$ttlStr\n    timestamp  = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Remove DNS Record\n\nfunction Invoke-RemoveRecord {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $zoneName       = (Resolve-InputValue $Params $JobInput 'zoneName' 'inputSource' 'dataPath').Trim()\n  $recordName     = (Resolve-InputValue $Params $JobInput 'recordName' 'inputSource' 'dataPath').Trim()\n  $removeType     = (Get-Param $Params 'removeRecordType' 'A').ToUpper()\n  $removePtr      = if ($Params.PSObject.Properties.Name -contains 'removePtr') { [bool]$Params.removePtr } else { $true }\n  $reverseZonePrefix = [int](Get-Param $Params 'reverseZonePrefix' '24').ToString().Trim().TrimStart('/')\n  $reverseZone    = (Get-Param $Params 'reverseZone' '').Trim()\n\n  if (-not $zoneName)   { throw 'Zone Name is required' }\n  if (-not $recordName) { throw 'Record Name is required' }\n  if ($removeType -notin @('A', 'AAAA', 'CNAME')) { throw \"Record Type must be A, AAAA, or CNAME, got: $removeType\" }\n\n  $fqdn = \"$recordName.$zoneName\"\n\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Zone', $zoneName),\n      @('Record', \"$recordName ($removeType)\"),\n      @('Also Remove PTR', $(if ($removePtr -and $removeType -in @('A', 'AAAA')) { 'Yes' } else { 'N/A' }))\n    )\n    caption = ''\n  } }\n\n  # First, look up the record to get its data (needed for PTR removal)\n  Write-XYProgress 0.30 \"Looking up $removeType record: $fqdn...\"\n\n  $getParams = @{\n    ZoneName    = $zoneName\n    Name        = $recordName\n    RRType      = $removeType\n    ErrorAction = 'Stop'\n  }\n\n  try {\n    $existingRecords = @(Get-DnsServerResourceRecord @getParams)\n  }\n  catch {\n    throw \"Record '$recordName' ($removeType) was not found in zone '$zoneName'.\"\n  }\n  if ($existingRecords.Count -eq 0) {\n    throw \"Record '$recordName' ($removeType) was not found in zone '$zoneName'.\"\n  }\n\n  # Collect IP addresses before deletion (for PTR cleanup)\n  $ipAddresses = @()\n  foreach ($rec in $existingRecords) {\n    if ($removeType -eq 'A' -and $rec.RecordData.IPv4Address) {\n      $ipAddresses += $rec.RecordData.IPv4Address.ToString()\n    }\n    elseif ($removeType -eq 'AAAA' -and $rec.RecordData.IPv6Address) {\n      $ipAddresses += $rec.RecordData.IPv6Address.ToString()\n    }\n  }\n\n  # Remove the record(s)\n  Write-XYProgress 0.50 \"Removing $removeType record: $fqdn...\"\n\n  $removeParams = @{\n    ZoneName    = $zoneName\n    Name        = $recordName\n    RRType      = $removeType\n    Force       = $true\n    ErrorAction = 'Stop'\n  }\n\n  Remove-DnsServerResourceRecord @removeParams\n\n  Write-XYProgress 0.70 \"$removeType record removed\"\n\n  # Remove associated PTR records\n  $ptrResults = @()\n  if ($removePtr -and $removeType -eq 'A' -and $ipAddresses.Count -gt 0) {\n    Write-XYProgress 0.75 'Removing associated PTR records...'\n\n    foreach ($ip in $ipAddresses) {\n      $ptrZone = if ($reverseZone) { $reverseZone } else { Get-ReverseZoneName -IPAddress $ip -Prefix $reverseZonePrefix }\n      $ptrName = Get-PtrRecordName -IPAddress $ip -Prefix $reverseZonePrefix\n\n      if ($ptrZone -and $ptrName) {\n        try {\n          $ptrRemoveParams = @{\n            ZoneName    = $ptrZone\n            Name        = $ptrName\n            RRType      = 'PTR'\n            Force       = $true\n            ErrorAction = 'Stop'\n          }\n\n          Remove-DnsServerResourceRecord @ptrRemoveParams\n          $ptrResults += @{ ip = $ip; zone = $ptrZone; name = $ptrName; removed = $true }\n        }\n        catch {\n          $ptrResults += @{ ip = $ip; zone = $ptrZone; name = $ptrName; removed = $false; error = $_.Exception.Message }\n        }\n      }\n    }\n  }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  $resultRows = @(\n    @('Record', \"$recordName.$zoneName\"),\n    @('Type', $removeType),\n    @('Records Removed', $existingRecords.Count),\n    @('Status', 'Deleted')\n  )\n\n  if ($ptrResults.Count -gt 0) {\n    $ptrOk = @($ptrResults | Where-Object { $_.removed }).Count\n    $ptrFail = @($ptrResults | Where-Object { -not $_.removed }).Count\n    $resultRows += ,@('PTR Records Removed', \"$ptrOk removed, $ptrFail failed\")\n  }\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = $resultRows\n    caption = \"$removeType record deleted successfully\"\n  } }\n\n  [pscustomobject]@{\n    tool           = 'removeRecord'\n    success        = $true\n    zone           = $zoneName\n    name           = $recordName\n    fqdn           = $fqdn\n    type           = $removeType\n    recordsRemoved = $existingRecords.Count\n    ipAddresses    = $ipAddresses\n    ptrResults     = $ptrResults\n    timestamp      = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Remove PTR Record\n\nfunction Invoke-RemovePtr {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $reverseZone  = (Resolve-InputValue $Params $JobInput 'zoneName' 'inputSource' 'dataPath').Trim()\n  $ptrName      = (Resolve-InputValue $Params $JobInput 'ptrRecordName' 'inputSource' 'dataPath').Trim()\n\n  if (-not $reverseZone) { throw 'Reverse Zone is required (e.g., 1.168.192.in-addr.arpa)' }\n  if (-not $ptrName)     { throw 'PTR Record Name is required (e.g., the last octet like 100)' }\n\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Reverse Zone', $reverseZone),\n      @('PTR Name', $ptrName)\n    )\n    caption = ''\n  } }\n\n  # Look up the PTR record first\n  Write-XYProgress 0.30 \"Looking up PTR record: $ptrName in $reverseZone...\"\n\n  $getParams = @{\n    ZoneName    = $reverseZone\n    Name        = $ptrName\n    RRType      = 'PTR'\n    ErrorAction = 'Stop'\n  }\n\n  try {\n    $existingRecords = @(Get-DnsServerResourceRecord @getParams)\n  }\n  catch {\n    throw \"PTR record '$ptrName' was not found in zone '$reverseZone'.\"\n  }\n  if ($existingRecords.Count -eq 0) {\n    throw \"PTR record '$ptrName' was not found in zone '$reverseZone'.\"\n  }\n\n  $ptrTarget = $existingRecords[0].RecordData.PtrDomainName\n\n  # Remove\n  Write-XYProgress 0.60 \"Removing PTR record: $ptrName.$reverseZone -> $ptrTarget...\"\n\n  $removeParams = @{\n    ZoneName    = $reverseZone\n    Name        = $ptrName\n    RRType      = 'PTR'\n    Force       = $true\n    ErrorAction = 'Stop'\n  }\n\n  Remove-DnsServerResourceRecord @removeParams\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = @(\n      @('PTR Record', \"$ptrName.$reverseZone\"),\n      @('Target', $ptrTarget),\n      @('Status', 'Deleted')\n    )\n    caption = 'PTR record deleted successfully'\n  } }\n\n  [pscustomobject]@{\n    tool       = 'removePtr'\n    success    = $true\n    zone       = $reverseZone\n    name       = $ptrName\n    target     = $ptrTarget\n    timestamp  = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Create Forward Zone\n\nfunction Invoke-CreateForwardZone {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $zoneName = (Resolve-InputValue $Params $JobInput 'zoneName' 'inputSource' 'dataPath').Trim()\n  if (-not $zoneName) { throw 'Zone Name is required' }\n\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Zone', $zoneName),\n      @('Type', 'Forward Lookup')\n    )\n    caption = ''\n  } }\n\n  Write-XYProgress 0.50 \"Creating forward zone $zoneName...\"\n\n  $result = New-DnsZone -ZoneName $zoneName\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  $status = if ($result.existed) { 'Already exists' } else { \"Created ($($result.method))\" }\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Property', 'Value')\n    rows    = @(\n      @('Zone', $zoneName),\n      @('Status', $status)\n    )\n    caption = $(if ($result.existed) { 'Zone already existed — no changes made' } else { 'Forward lookup zone created successfully' })\n  } }\n\n  [pscustomobject]@{\n    tool      = 'createForwardZone'\n    success   = $true\n    zone      = $zoneName\n    existed   = [bool]$result.existed\n    created   = [bool]$result.created\n    method    = if ($result.method) { $result.method } else { $null }\n    timestamp = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Create Reverse Zone\n\nfunction Invoke-CreateReverseZone {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $networkId = (Resolve-InputValue $Params $JobInput 'networkId' 'inputSource' 'dataPath').Trim()\n  $prefixStr = (Get-Param $Params 'reverseZonePrefix' '24').ToString().Trim().TrimStart('/')\n  $prefix    = [int]$prefixStr\n\n  if (-not $networkId) { throw 'Network ID is required (e.g., 192.168.1.0)' }\n  if ($prefix -lt 16 -or $prefix -gt 24) { throw \"Prefix must be between /16 and /24, got: /$prefix\" }\n\n  $zoneNames = Get-ReverseZoneList -IPAddress $networkId -Prefix $prefix\n  if ($zoneNames.Count -eq 0) { throw \"Invalid Network ID: $networkId\" }\n\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Network ID', $networkId),\n      @('Prefix', \"/$prefix\"),\n      @('Zones to Create', $zoneNames.Count),\n      @('Type', 'Reverse Lookup')\n    )\n    caption = ''\n  } }\n\n  Write-XYProgress 0.30 \"Creating $($zoneNames.Count) reverse zone(s)...\"\n\n  $results = @()\n  $step = 0.6 / [math]::Max($zoneNames.Count, 1)\n  $progress = 0.30\n\n  foreach ($z in $zoneNames) {\n    $progress += $step\n    Write-XYProgress $progress \"Creating zone $z...\"\n    $results += New-DnsZone -ZoneName $z\n  }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  $createdCount = @($results | Where-Object { $_.created }).Count\n  $existedCount = @($results | Where-Object { $_.existed }).Count\n\n  $rows = @()\n  foreach ($r in $results) {\n    $status = if ($r.existed) { 'Already exists' } else { \"Created ($($r.method))\" }\n    $rows += ,@($r.zone, $status)\n  }\n\n  Write-XY @{ table = @{\n    title   = 'Result'\n    header  = @('Zone', 'Status')\n    rows    = $rows\n    caption = \"$createdCount created, $existedCount already existed\"\n  } }\n\n  [pscustomobject]@{\n    tool      = 'createReverseZone'\n    success   = $true\n    networkId = $networkId\n    prefix    = $prefix\n    zones     = $results\n    created   = $createdCount\n    existed   = $existedCount\n    timestamp = [datetime]::UtcNow.ToString('o')\n  }\n}\n\n#endregion\n\n#region Tool: Query DNS Records\n\nfunction Invoke-QueryRecords {\n  param($Params, $JobInput)\n\n  Write-XYProgress 0.10 'Validating parameters...'\n\n  $zoneName  = (Resolve-InputValue $Params $JobInput 'zoneName' 'inputSource' 'dataPath').Trim()\n  $queryName = (Resolve-InputValue $Params $JobInput 'queryName' 'inputSource' 'dataPath').Trim()\n  $queryType = (Get-Param $Params 'queryType' 'ALL').ToUpper()\n\n  if (-not $zoneName) { throw 'Zone Name is required' }\n\n  Write-XY @{ table = @{\n    title  = 'Configuration'\n    header = @('Setting', 'Value')\n    rows   = @(\n      @('Zone', $zoneName),\n      @('Name Filter', $(if ($queryName) { $queryName } else { '(all records)' })),\n      @('Type Filter', $queryType)\n    )\n    caption = ''\n  } }\n\n  Write-XYProgress 0.30 \"Querying DNS records in zone $zoneName...\"\n\n  $getParams = @{\n    ZoneName    = $zoneName\n    ErrorAction = 'Stop'\n  }\n  if ($queryName) { $getParams.Name = $queryName }\n  if ($queryType -ne 'ALL') { $getParams.RRType = $queryType }\n\n  $records = @(Get-DnsServerResourceRecord @getParams)\n\n  Write-XYProgress 0.70 \"Found $($records.Count) record(s)\"\n\n  # Build results table\n  $rows = @()\n  $outputItems = @()\n  $idx = 0\n\n  foreach ($rec in $records) {\n    $idx++\n    $name  = $rec.HostName\n    $type  = $rec.RecordType\n    $ttl   = $rec.TimeToLive.TotalSeconds\n    $value = ''\n\n    switch ($type) {\n      'A'     { $value = $rec.RecordData.IPv4Address.ToString() }\n      'AAAA'  { $value = $rec.RecordData.IPv6Address.ToString() }\n      'CNAME' { $value = $rec.RecordData.HostNameAlias }\n      'PTR'   { $value = $rec.RecordData.PtrDomainName }\n      'MX'    { $value = \"$($rec.RecordData.Preference) $($rec.RecordData.MailExchange)\" }\n      'NS'    { $value = $rec.RecordData.NameServer }\n      'SOA'   { $value = \"Primary: $($rec.RecordData.PrimaryServer)\" }\n      'SRV'   { $value = \"$($rec.RecordData.Priority) $($rec.RecordData.Weight) $($rec.RecordData.Port) $($rec.RecordData.DomainName)\" }\n      'TXT'   { $value = ($rec.RecordData.DescriptiveText -join ' ') }\n      default { $value = $rec.RecordData.ToString() }\n    }\n\n    $rows += ,@($idx, $name, $type, $value, (Format-TTL $ttl.ToString()))\n\n    $outputItems += [pscustomobject]@{\n      name  = $name\n      type  = $type\n      value = $value\n      ttl   = [int]$ttl\n    }\n  }\n\n  if ($rows.Count -gt 0) {\n    Write-XY @{ table = @{\n      title   = \"DNS Records — $zoneName\"\n      header  = @('#', 'Name', 'Type', 'Value', 'TTL')\n      rows    = $rows\n      caption = \"Found $($records.Count) record(s)\"\n    } }\n  }\n  else {\n    Write-XY @{ table = @{\n      title   = \"DNS Records — $zoneName\"\n      header  = @('Result')\n      rows    = @(,@('No records found matching the specified criteria'))\n      caption = ''\n    } }\n  }\n\n  Write-XYProgress 0.85 'Saving results to files...'\n\n  # Generate CSV and Markdown files\n  $generatedFiles = @()\n  $baseName = \"dns_query_$($zoneName -replace '[^a-zA-Z0-9._-]', '_')\"\n  $timestamp = [datetime]::UtcNow.ToString('o')\n\n  # --- CSV file ---\n  $csvFileName = \"$baseName.csv\"\n  $csvPath = Join-Path (Get-Location).Path $csvFileName\n  $outputItems | Select-Object name, type, value, ttl | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8\n  if (Test-Path $csvPath) { $generatedFiles += $csvFileName }\n\n  # --- Markdown file ---\n  $mdFileName = \"$baseName.md\"\n  $mdPath = Join-Path (Get-Location).Path $mdFileName\n  $mdLines = @()\n  $mdLines += \"# DNS Records — $zoneName\"\n  $mdLines += ''\n  $mdLines += \"- **Zone:** $zoneName\"\n  $mdLines += \"- **Filter:** $(if ($queryName) { $queryName } else { '(all)' })\"\n  $mdLines += \"- **Type:** $queryType\"\n  $mdLines += \"- **Records:** $($outputItems.Count)\"\n  $mdLines += \"- **Timestamp:** $timestamp\"\n  $mdLines += ''\n  $mdLines += '| # | Name | Type | Value | TTL |'\n  $mdLines += '|---|------|------|-------|-----|'\n  $mdIdx = 0\n  foreach ($item in $outputItems) {\n    $mdIdx++\n    $mdLines += \"| $mdIdx | $($item.name) | $($item.type) | $($item.value) | $(Format-TTL $item.ttl.ToString()) |\"\n  }\n  ($mdLines -join \"`n\") | Out-File -FilePath $mdPath -Encoding UTF8\n  if (Test-Path $mdPath) { $generatedFiles += $mdFileName }\n\n  Write-XYProgress 0.95 'Finalizing...'\n\n  [pscustomobject]@{\n    tool           = 'queryRecords'\n    success        = $true\n    zone           = $zoneName\n    nameFilter     = $queryName\n    typeFilter     = $queryType\n    count          = $records.Count\n    records        = $outputItems\n    generatedFiles = $generatedFiles\n    timestamp      = $timestamp\n  }\n}\n\n#endregion\n\n#region Main Entry Point\n\ntry {\n  $job    = Read-JobFromStdin\n  $Params = $job.params\n\n  # Event plugin STDIN: cwd and input are top-level properties\n  $Cwd = if ($job.PSObject.Properties.Name -contains 'cwd') { $job.cwd } else { $null }\n  if ($Cwd -and (Test-Path $Cwd -PathType Container)) { Set-Location $Cwd }\n\n  # Resolve job input from the previous workflow step\n  $JobInput = $null\n  if ($job.PSObject.Properties.Name -contains 'input') {\n    $JobInput = $job.input\n  }\n\n  Write-XYProgress 0.02 'Initializing Windows DNS plugin...'\n\n  # Verify DnsServer module\n  Assert-DnsServerModule\n\n  # Dispatch to the selected tool\n  $tool = (Get-Param $Params 'tool' '').ToLower()\n\n  $result = switch ($tool) {\n    'addrecord'          { Invoke-AddRecord          -Params $Params -JobInput $JobInput }\n    'addcname'           { Invoke-AddCname           -Params $Params -JobInput $JobInput }\n    'createforwardzone'  { Invoke-CreateForwardZone  -Params $Params -JobInput $JobInput }\n    'createreversezone'  { Invoke-CreateReverseZone  -Params $Params -JobInput $JobInput }\n    'removerecord'       { Invoke-RemoveRecord       -Params $Params -JobInput $JobInput }\n    'removeptr'          { Invoke-RemovePtr          -Params $Params -JobInput $JobInput }\n    'queryrecords'       { Invoke-QueryRecords       -Params $Params -JobInput $JobInput }\n    default              { throw \"Unknown tool: '$tool'. Expected: addRecord, addCname, createForwardZone, createReverseZone, removeRecord, removePtr, queryRecords\" }\n  }\n\n  # Collect generated files (from queryRecords)\n  $filesArray = @()\n  if ($result.PSObject.Properties['generatedFiles'] -and $result.generatedFiles) {\n    $filesArray = @($result.generatedFiles)\n  }\n\n  Write-XYSuccess -Data $result -Files $filesArray -Description $(switch ($tool) {\n    'addrecord'          { \"Added $($result.type) record: $($result.fqdn) -> $($result.ipAddress)\" }\n    'addcname'           { \"Added CNAME record: $($result.fqdn) -> $($result.target)\" }\n    'createforwardzone'  { \"Forward zone '$($result.zone)': $(if ($result.created) { 'created' } else { 'already exists' })\" }\n    'createreversezone'  { \"Reverse zone(s) for $($result.networkId)/$($result.prefix): $($result.created) created, $($result.existed) existed\" }\n    'removerecord'       { \"Removed $($result.type) record: $($result.fqdn) ($($result.recordsRemoved) record(s))\" }\n    'removeptr'          { \"Removed PTR record: $($result.name).$($result.zone)\" }\n    'queryrecords'       { \"Found $($result.count) record(s) in zone $($result.zone)\" }\n  })\n\n  exit 0\n}\ncatch {\n  Write-XYError -Code 1 -Description $_.Exception.Message\n  exit 1\n}\n\n#endregion"
+			}
+		}
+	]
+}
